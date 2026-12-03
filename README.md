@@ -87,12 +87,12 @@ Extensions that need to authenticate with Microsoft Entra ID can use the NAA bri
 
    `https://dev.azure.com/_public/_MsalPopup?extensionId={publisherId}.{extensionId}`
 
+   This is a deployment-level URL; use the `dev.azure.com` origin, not an organization-specific `visualstudio.com` URL.
    **Use lowercase for both the publisher ID and extension ID.** The Azure DevOps host
    canonicalizes the full `publisherId.extensionId` value to lowercase. Entra redirect URI
    matching is case-sensitive, so the registered URI must use that exact lowercase value.
    Use your extension's full ID (publisher ID and extension ID from your manifest), for example
    `https://dev.azure.com/_public/_MsalPopup?extensionId=fabrikam.fabrikam-dashboard`.
-   If your users access Azure DevOps through `https://{organization}.visualstudio.com`, also add the same path and query on that origin.
 3. Configure API permissions for the scopes you need
 
 > **Migrating an existing app registration:** If your app currently uses `https://dev.azure.com/_public/_MsalPopup` without the `extensionId` query, add the extension-specific redirect URI above. Keep the old entry until you have verified sign-in works with the new one.
