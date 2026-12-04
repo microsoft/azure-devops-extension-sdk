@@ -87,7 +87,6 @@ Extensions that need to authenticate with Microsoft Entra ID can use the NAA bri
 
    `https://dev.azure.com/_public/_MsalPopup?extensionId={publisherId}.{extensionId}`
 
-   This is a deployment-level URL; use the `dev.azure.com` origin, not an organization-specific `visualstudio.com` URL.
    **Use lowercase for both the publisher ID and extension ID.** The Azure DevOps host
    canonicalizes the full `publisherId.extensionId` value to lowercase. Entra redirect URI
    matching is case-sensitive, so the registered URI must use that exact lowercase value.
